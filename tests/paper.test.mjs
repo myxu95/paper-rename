@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { familyName, filename, httpUrl, pdfDownload } from "../extension/naming.mjs";
-import { citation, matchPaper } from "../extension/matching.mjs";
+import { citation, matchPaper, readerLink } from "../extension/matching.mjs";
 import { identifier, lookup } from "../extension/lookup.mjs";
 
 const page = "https://publisher.example/article";
@@ -53,6 +53,21 @@ test("reader extensions can submit identifiable HTTP PDFs for matching", () => {
   assert.equal(identifier(url.replace(".pdf", "_si_001.pdf")), null);
   assert.equal(identifier(url.replace("nn5c06170", "acsnano.5c06170")).id, "10.1021/acsnano.5c06170");
   assert.equal(identifier("https://pubs.acs.org/jacsat/article-pdf/doi/10.1021/jacs.6c11755/68720630/jacs.6c11755.pdf").id, "10.1021/jacs.6c11755");
+});
+
+test("only alphaXiv PDF blobs can use a supported foreground paper URL", () => {
+  const blob = { ...item, url: "blob:chrome-extension://liihfcjialakefgidmaadhajjikbjjab/test" };
+  assert.ok(pdfDownload(blob));
+  assert.equal(pdfDownload({ ...blob, incognito: true }), false);
+  assert.equal(pdfDownload({ ...blob, url: "blob:chrome-extension://other/test" }), false);
+  assert.equal(pdfDownload({ ...blob, mime: "image/png" }), false);
+  const tab = { active: true, url: "https://arxiv.org/pdf/1706.03762", lastAccessed: 1000 };
+  const start = new Date(2000).toISOString();
+  assert.equal(readerLink(tab, start), tab.url);
+  for (const change of [{ incognito: true }, { active: false }, { pendingUrl: pdf }, { lastAccessed: 3000 },
+    { url: "https://arxiv.org/abs/1706.03762" }, { url: "https://example.org/10.1000/abc.pdf" }, { url: undefined }]) {
+    assert.equal(readerLink({ ...tab, ...change }, start), "");
+  }
 });
 
 test("exclude supplement links, redirect targets and suggested names", () => {

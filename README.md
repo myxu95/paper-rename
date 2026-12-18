@@ -41,6 +41,7 @@ Missing years or authors are omitted. When the publisher supplies only a full na
 
 - **From an article page** — The extension reads citation tags and structured article data, then matches the download against the paper’s PDF links. You can keep several papers open at once.
 - **From a direct PDF link** — With **Online lookup** enabled, it can resolve a DOI, arXiv ID, or PMC ID. It also recognizes certain Nature, ACS Nano, and JACS links that omit the full DOI.
+- **From alphaXiv** — Some downloads arrive as `paper.pdf` with a temporary link. Keep the paper tab in front while the download starts. Paper Rename checks the tab’s PDF address before and after lookup. It skips the rename if the tab or address changes.
 - **When the match is uncertain** — The original filename stays in place if the extension cannot establish a title. Recognizable supplements, local files, incognito downloads, and non-PDF downloads are skipped.
 
 ## Privacy
@@ -52,6 +53,7 @@ Missing years or authors are omitted. When the publisher supplies only a full na
 | HTTP and HTTPS pages | Read citation metadata and PDF links on publisher sites. The content script runs in top-level pages across sites. |
 | Downloads | Suggest a name before Chrome saves the file. |
 | Active tab | Show the current paper when you open the popup. |
+| Publisher sites | For temporary alphaXiv downloads only, check the active PDF URL on ACS Publications, arXiv, Nature, PubMed Central, bioRxiv, or medRxiv. A recognizable identifier is required. |
 | Storage | Save preferences locally. Keep up to 80 records, including matching URLs, in session memory. Records older than four hours are ignored. |
 | Crossref, arXiv, Europe PMC | Look up a public identifier without sending the download URL, page referrer, or browser cookies. The service receives the identifier and your IP address. |
 
@@ -62,7 +64,7 @@ Missing years or authors are omitted. When the publisher supplies only a full na
 
 Check that **Auto-rename** is on. Refresh the article page and open the popup. **Example filename** means the current page has no match. For direct PDFs, enable **Online lookup** and check whether the URL contains a supported identifier.
 
-Some readers save from a temporary `blob:` URL or a custom dialog. Try Chrome’s built-in PDF viewer or use **Copy filename** in the popup. Another download extension may also override the suggested name.
+If your reader uses an unsupported temporary URL or a custom save dialog, try Chrome’s built-in PDF viewer or use **Copy filename** in the popup. Another download extension may also override the suggested name.
 </details>
 
 <details>

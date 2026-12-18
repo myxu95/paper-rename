@@ -1,5 +1,5 @@
-import { defaults, filename, httpUrl, isSupplement, pdfDownload } from "./naming.mjs";
-import { citation, matchPaper } from "./matching.mjs";
+import { defaults, filename, httpUrl, isSupplement, pdfDownload, viewerDownload } from "./naming.mjs";
+import { citation, matchPaper, readerLink } from "./matching.mjs";
 import { identifier, lookup } from "./lookup.mjs";
 
 const ttl = 4 * 60 * 60 * 1000;
@@ -71,8 +71,20 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 });
 
 async function suggestName(item) {
+  // A reader's temporary URL has no article ID. Capture the foreground tab
+  // immediately and check it again after the asynchronous lookup.
+  const fromReader = viewerDownload(item);
+  const currentTab = async () => (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+  const tab = fromReader ? await currentTab() : null;
+  const link = fromReader ? readerLink(tab, item.startTime) : "";
+  if (fromReader && !link) return;
   const settings = await chrome.storage.local.get(defaults);
-  const paper = await resolvePaper([item.url, item.finalUrl], item.referrer, false, settings);
+  const urls = fromReader ? [link] : [item.url, item.finalUrl];
+  const paper = await resolvePaper(urls, item.referrer, false, settings);
+  if (fromReader) {
+    const latest = await currentTab();
+    if (latest?.id !== tab.id || readerLink(latest, item.startTime) !== link) return;
+  }
   const name = filename(paper, settings.format);
   return name ? { filename: name, conflictAction: "uniquify" } : undefined;
 }

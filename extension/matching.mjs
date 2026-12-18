@@ -1,4 +1,14 @@
 import { filename, httpUrl, isSupplement, yearOf } from "./naming.mjs";
+import { identifier } from "./lookup.mjs";
+
+export function readerLink(tab, startTime) {
+  const url = httpUrl(tab?.url);
+  if (!url || tab.incognito || !tab.active || tab.pendingUrl || tab.lastAccessed > Date.parse(startTime)) return "";
+  const { hostname, pathname } = new URL(url);
+  if (!/\.pdf$/i.test(pathname) && !/\/pdf\//i.test(pathname)) return "";
+  if (!["arxiv.org", "pubs.acs.org", "www.nature.com", "pmc.ncbi.nlm.nih.gov", "www.biorxiv.org", "www.medrxiv.org"].includes(hostname)) return "";
+  return identifier(url) ? url : "";
+}
 
 const field = value => typeof value === "string" ? value.trim().slice(0, 1024) : "";
 

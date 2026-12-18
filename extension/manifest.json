@@ -1,12 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Paper Rename",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minimum_chrome_version": "111",
   "icons": { "128": "icon128.png" },
   "description": "Automatically name research PDFs by year, first author, and title as you download them.",
   "permissions": ["downloads", "storage", "activeTab"],
-  "host_permissions": ["https://api.crossref.org/*", "https://arxiv.org/*", "https://www.ebi.ac.uk/*"],
+  "host_permissions": [
+    "https://api.crossref.org/*", "https://arxiv.org/*", "https://www.ebi.ac.uk/*",
+    "https://pubs.acs.org/*", "https://www.nature.com/*", "https://pmc.ncbi.nlm.nih.gov/*",
+    "https://www.biorxiv.org/*", "https://www.medrxiv.org/*"
+  ],
   "background": { "service_worker": "worker.mjs", "type": "module" },
   "action": { "default_title": "Paper Rename", "default_popup": "popup.html" },
   "content_scripts": [{

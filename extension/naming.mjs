@@ -68,10 +68,22 @@ export function isSupplement(raw) {
   return /(?:^|[/?&=_ .-])(?:supp(?:l(?:ement(?:al|ary|s)?)?)?\d*|supporting(?:[-_ ]?information)?|suppl_file|suppinfo|mmc\d+|moesm\d+|esm\d*|si[_-]?\d*|s\d{3}|appendix|additional[-_ ]?file\d*|extended[-_ ]?data)(?:$|[/?&=_ .-])/i.test(value);
 }
 
+const alphaXivId = "liihfcjialakefgidmaadhajjikbjjab";
+const alphaXivRoot = "chrome-extension://" + alphaXivId + "/";
+
+export function viewerDownload(item) {
+  if (item.incognito || !item.url) return false;
+  if (item.url.startsWith("blob:" + alphaXivRoot)) return true;
+  const reader = item.byExtensionId === alphaXivId || item.referrer?.startsWith(alphaXivRoot);
+  return Boolean(reader && (item.url.startsWith("blob:") || item.url.startsWith("data:application/pdf")));
+}
+
 export function pdfDownload(item) {
-  if (item.incognito || !httpUrl(item.url)) return false;
+  const fromViewer = viewerDownload(item);
+  if (item.incognito || (!fromViewer && !httpUrl(item.url))) return false;
   const mime = (item.mime || "").split(";")[0].trim().toLowerCase();
   const name = (item.filename || "").split(/[\\/]/).pop();
   if (mime !== "application/pdf" && !((!mime || mime === "application/octet-stream") && /\.pdf$/i.test(name))) return false;
-  return ![item.url, item.finalUrl, name].some(value => value && isSupplement(value));
+  const identifiers = fromViewer ? [name] : [item.url, item.finalUrl, name];
+  return !identifiers.some(value => value && isSupplement(value));
 }
