@@ -1,0 +1,28 @@
+:root { color-scheme: light; --ink: #162e2a; --accent: #175a50; --muted: #596e69; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 364px; color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+header, .switch, .caption, button { display: flex; align-items: center; }
+header { gap: 10px; padding: 19px 20px; }
+h1 { margin: 0; font-size: 18px; letter-spacing: -.5px; font-weight: 680; }
+.switch { justify-content: space-between; gap: 8px; cursor: pointer; }
+header .switch { margin-left: auto; font-size: 12px; color: var(--muted); }
+input { margin: 0; appearance: none; width: 34px; height: 20px; padding: 3px; background: #a9b9b5; border-radius: 16px; cursor: pointer; }
+input::before { content: ""; display: block; background: white; width: 14px; height: 14px; border-radius: 50%; }
+input:checked { background: var(--accent); }
+input:checked::before { transform: translateX(14px); }
+:focus-visible { outline: 2px solid #16786a; outline-offset: 3px; }
+main { padding: 0 20px 16px; }
+section { border-radius: 12px; padding: 15px 16px; background: #edf6f1; }
+.caption { justify-content: space-between; font-size: 12px; color: var(--accent); }
+#source { color: var(--muted); }
+#name { margin: 7px 0 0; font: 570 16px/1.42 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -.2px; overflow-wrap: anywhere; user-select: text; }
+button { padding: 0; color: var(--accent); font: inherit; font-size: 12px; font-weight: 600; background: transparent; border: none; cursor: pointer; margin-top: 12px; gap: 4px; }
+button:hover { text-decoration: underline; }
+button svg { width: 16px; height: 16px; }
+[hidden] { display: none; }
+.title { margin: 18px 0 7px; font-weight: 600; }
+label[for="format"] { display: block; }
+select { display: block; color: var(--ink); background: #fff; padding: 8px 10px; width: 100%; border: 1px solid #ccd7d4; border-radius: 7px; font: inherit; cursor: pointer; }
+.hint, footer { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.hint { margin: 0; }
+footer { border-top: 1px solid #e3eae7; padding: 12px 20px; }

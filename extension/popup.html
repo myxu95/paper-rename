@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paper Rename</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header>
+    <img src="icon.svg" width="34" height="34" alt="">
+    <h1>Paper Rename</h1>
+    <label class="switch"><span id="state">Auto-rename</span><input type="checkbox" id="enabled" aria-label="Auto-rename"></label>
+  </header>
+  <main>
+    <section>
+      <div class="caption">
+        <strong id="label">Filename preview</strong>
+        <span id="source"></span>
+      </div>
+      <p id="name" aria-live="polite">Looking up this paper…</p>
+      <button id="copy" hidden>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1"/>
+        </svg>
+        <span>Copy filename</span>
+      </button>
+    </section>
+    <label for="format" class="title">Filename format</label>
+    <select id="format">
+      <option value="year-author-title">Year - First author - Title.pdf</option>
+      <option value="author-year-title">First author - Year - Title.pdf</option>
+      <option value="title">Title.pdf</option>
+    </select>
+    <label class="switch title" for="online">Online lookup<input type="checkbox" id="online" aria-describedby="privacy"></label>
+    <p class="hint" id="privacy">Look up missing details using a DOI, arXiv ID, or PMC ID. Your PDF and full URL stay in the browser.</p>
+  </main>
+  <footer id="notice" role="status">Unrecognized PDFs keep their original names.</footer>
+</body>
+</html>
